@@ -79,11 +79,11 @@ trait InterchangeText
 				{
 					if (!self::checkSingleLineness($element, $le))
 					{
-						$skiptext = count($element['!text']) == 1 && self::checkNoLEs($element['!text'][0]['@#text'], $le);
-						if ($skiptext)
+						$inner_skiptext = count($element['!text']) == 1 && self::checkNoLEs($element['!text'][0]['@#text'], $le);
+						if ($inner_skiptext)
 							$result .= ". " . $element['!text'][0]['@#text'];
 						$result .= $le;
-						$result .= self::render($element, $options, $level + 4, $skiptext);
+						$result .= self::render($element, $options, $level + 4, $inner_skiptext);
 					}
 					else
 					{

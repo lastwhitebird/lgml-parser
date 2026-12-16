@@ -14,8 +14,8 @@ Node:		indent:Spaces 	(adef:Adef adefs:Adefs Spaces
 							|(trailingcolon:":" Spaces 
 								(tc:TrailingComment | trailingcolontext:Literal2)? 
 								(
-									(trailingsemicolon:";" (Spaces tc:TrailingComment)?)?
-									|(trailingslash:"/" (Spaces tc:TrailingComment)?)?
+									(trailingsemicolon:";" (Spaces tc:TrailingComment)?)
+									|(trailingslash:"/" (Spaces tc:TrailingComment)?)
 								)?
 							|(trailingsemicolon:";" (Spaces tc:TrailingComment)?)
 							|(trailingslash:"/" (Spaces tc:TrailingComment)?)
@@ -50,7 +50,7 @@ TrailingComment: (l1:Commment1Line /.* / ) | lm:OpenCommmentMLine
 
 ClosingComment: cc:( "*" "/") 
 
-ClosedComment: OpenCommmentMLine ClosingComment 
+ClosedComment: "/*" /([^\*]|\*(?![\/]))* / ClosingComment 
 
 Commment1Line: "//" 
 

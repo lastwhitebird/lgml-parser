@@ -54,6 +54,9 @@ class Tree extends Tree\Configurable
 			$offset = $m[0][1] + strlen($m[0][0]);
 			yield rtrim($m[0][0], "\r\n");
 		}
+		// the last line has no line ending
+		if ($offset < strlen($string))
+			yield substr($string, $offset);
 		yield "";
 	}
 
@@ -184,7 +187,9 @@ class Tree extends Tree\Configurable
 				if (!$tree = self::match($line, 'ClosingCommentMLine'))
 					continue;
 				$len = strlen($tree['text']);
-				$line = str_repeat(' ', $len) . substr($line, $len);
+				// replace the comment by spaces: one per character, not per byte
+				$chars = preg_match_all('/./su', $tree['text']);
+				$line = str_repeat(' ', $chars === false ? $len : $chars) . substr($line, $len);
 				$comment = false;
 			}
 			list($indent, $line) = $this->normalizeTabs($line);
