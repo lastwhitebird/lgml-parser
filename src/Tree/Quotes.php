@@ -33,6 +33,7 @@ trait Quotes
 
 	private static function quoteProperly($string, $code)
 	{
+		$string = (string) $string;
 		if (!strlen($string))
 			return '""';
 		$forbidden = [
@@ -40,9 +41,7 @@ trait Quotes
 				',',
 				':',
 				';',
-				'//',
-				'/*',
-				'*/' 
+				'/' 
 		];
 		$occurences = array_map(function ($item) use ($string)
 		{
@@ -52,7 +51,8 @@ trait Quotes
 		{
 			return $carry || $item;
 		}, false);
-		$num = $occurence_met ? 1 : 0;
+		// leading spaces are lost without quotes
+		$num = $occurence_met || $string[0] == ' ' || $string[0] == "\t" ? 1 : 0;
 		$num |= strpos($string, "'") === false ? 0 : 1;
 		$num |= strpos($string, '"') === false ? 0 : 2;
 		$num |= strpos($string, ' ') === false ? 0 : 4;
