@@ -916,25 +916,25 @@ function match_ClosingComment ($stack = array()) {
 }
 
 
-/* ClosedComment: OpenCommmentMLine ClosingComment  */
+/* ClosedComment: "/*" /([^\*]|\*(?![\/]))* / ClosingComment  */
 protected $match_ClosedComment_typestack = array('ClosedComment');
 function match_ClosedComment ($stack = array()) {
 	$matchrule = "ClosedComment"; $result = $this->construct($matchrule, $matchrule, null);
-	$_159 = NULL;
+	$_160 = NULL;
 	do {
-		$matcher = 'match_'.'OpenCommmentMLine'; $key = $matcher; $pos = $this->pos;
-		$subres = ( $this->packhas( $key, $pos ) ? $this->packread( $key, $pos ) : $this->packwrite( $key, $pos, $this->$matcher(array_merge($stack, array($result))) ) );
-		if ($subres !== FALSE) { $this->store( $result, $subres ); }
-		else { $_159 = FALSE; break; }
+		if (( $subres = $this->literal( '/*' ) ) !== FALSE) { $result["text"] .= $subres; }
+		else { $_160 = FALSE; break; }
+		if (( $subres = $this->rx( '/([^\*]|\*(?![\/]))* /' ) ) !== FALSE) { $result["text"] .= $subres; }
+		else { $_160 = FALSE; break; }
 		$matcher = 'match_'.'ClosingComment'; $key = $matcher; $pos = $this->pos;
 		$subres = ( $this->packhas( $key, $pos ) ? $this->packread( $key, $pos ) : $this->packwrite( $key, $pos, $this->$matcher(array_merge($stack, array($result))) ) );
 		if ($subres !== FALSE) { $this->store( $result, $subres ); }
-		else { $_159 = FALSE; break; }
-		$_159 = TRUE; break;
+		else { $_160 = FALSE; break; }
+		$_160 = TRUE; break;
 	}
 	while(0);
-	if( $_159 === TRUE ) { return $this->finalise($result); }
-	if( $_159 === FALSE) { return FALSE; }
+	if( $_160 === TRUE ) { return $this->finalise($result); }
+	if( $_160 === FALSE) { return FALSE; }
 }
 
 
@@ -954,17 +954,17 @@ function match_Commment1Line ($stack = array()) {
 protected $match_OpenCommmentMLine_typestack = array('OpenCommmentMLine');
 function match_OpenCommmentMLine ($stack = array()) {
 	$matchrule = "OpenCommmentMLine"; $result = $this->construct($matchrule, $matchrule, null);
-	$_164 = NULL;
+	$_165 = NULL;
 	do {
 		if (( $subres = $this->literal( '/*' ) ) !== FALSE) { $result["text"] .= $subres; }
-		else { $_164 = FALSE; break; }
+		else { $_165 = FALSE; break; }
 		if (( $subres = $this->rx( '/([^\*]|\*(?![\/]))*$/' ) ) !== FALSE) { $result["text"] .= $subres; }
-		else { $_164 = FALSE; break; }
-		$_164 = TRUE; break;
+		else { $_165 = FALSE; break; }
+		$_165 = TRUE; break;
 	}
 	while(0);
-	if( $_164 === TRUE ) { return $this->finalise($result); }
-	if( $_164 === FALSE) { return FALSE; }
+	if( $_165 === TRUE ) { return $this->finalise($result); }
+	if( $_165 === FALSE) { return FALSE; }
 }
 
 
@@ -972,21 +972,21 @@ function match_OpenCommmentMLine ($stack = array()) {
 protected $match_ClosingCommentMLine_typestack = array('ClosingCommentMLine');
 function match_ClosingCommentMLine ($stack = array()) {
 	$matchrule = "ClosingCommentMLine"; $result = $this->construct($matchrule, $matchrule, null);
-	$_168 = NULL;
+	$_169 = NULL;
 	do {
 		if (( $subres = $this->rx( '/([^\*]|\*(?![\/]))* /' ) ) !== FALSE) { $result["text"] .= $subres; }
-		else { $_168 = FALSE; break; }
+		else { $_169 = FALSE; break; }
 		$matcher = 'match_'.'ClosingComment'; $key = $matcher; $pos = $this->pos;
 		$subres = ( $this->packhas( $key, $pos ) ? $this->packread( $key, $pos ) : $this->packwrite( $key, $pos, $this->$matcher(array_merge($stack, array($result))) ) );
 		if ($subres !== FALSE) {
 			$this->store( $result, $subres, "cc" );
 		}
-		else { $_168 = FALSE; break; }
-		$_168 = TRUE; break;
+		else { $_169 = FALSE; break; }
+		$_169 = TRUE; break;
 	}
 	while(0);
-	if( $_168 === TRUE ) { return $this->finalise($result); }
-	if( $_168 === FALSE) { return FALSE; }
+	if( $_169 === TRUE ) { return $this->finalise($result); }
+	if( $_169 === FALSE) { return FALSE; }
 }
 
 
@@ -994,15 +994,15 @@ function match_ClosingCommentMLine ($stack = array()) {
 protected $match_IndentedDot_typestack = array('IndentedDot');
 function match_IndentedDot ($stack = array()) {
 	$matchrule = "IndentedDot"; $result = $this->construct($matchrule, $matchrule, null);
-	$_175 = NULL;
+	$_176 = NULL;
 	do {
 		$matcher = 'match_'.'Spaces'; $key = $matcher; $pos = $this->pos;
 		$subres = ( $this->packhas( $key, $pos ) ? $this->packread( $key, $pos ) : $this->packwrite( $key, $pos, $this->$matcher(array_merge($stack, array($result))) ) );
 		if ($subres !== FALSE) {
 			$this->store( $result, $subres, "indent" );
 		}
-		else { $_175 = FALSE; break; }
-		$_173 = NULL;
+		else { $_176 = FALSE; break; }
+		$_174 = NULL;
 		do {
 			$stack[] = $result; $result = $this->construct( $matchrule, "orphandot" ); 
 			if (( $subres = $this->rx( '/\.\s?/' ) ) !== FALSE) {
@@ -1012,7 +1012,7 @@ function match_IndentedDot ($stack = array()) {
 			}
 			else {
 				$result = array_pop($stack);
-				$_173 = FALSE; break;
+				$_174 = FALSE; break;
 			}
 			$stack[] = $result; $result = $this->construct( $matchrule, "trailingtext" ); 
 			if (( $subres = $this->rx( '/.* /' ) ) !== FALSE) {
@@ -1022,17 +1022,17 @@ function match_IndentedDot ($stack = array()) {
 			}
 			else {
 				$result = array_pop($stack);
-				$_173 = FALSE; break;
+				$_174 = FALSE; break;
 			}
-			$_173 = TRUE; break;
+			$_174 = TRUE; break;
 		}
 		while(0);
-		if( $_173 === FALSE) { $_175 = FALSE; break; }
-		$_175 = TRUE; break;
+		if( $_174 === FALSE) { $_176 = FALSE; break; }
+		$_176 = TRUE; break;
 	}
 	while(0);
-	if( $_175 === TRUE ) { return $this->finalise($result); }
-	if( $_175 === FALSE) { return FALSE; }
+	if( $_176 === TRUE ) { return $this->finalise($result); }
+	if( $_176 === FALSE) { return FALSE; }
 }
 
 
