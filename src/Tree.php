@@ -191,6 +191,9 @@ class Tree extends Tree\Configurable
 				$chars = preg_match_all('/./su', $tree['text']);
 				$line = str_repeat(' ', $chars === false ? $len : $chars) . substr($line, $len);
 				$comment = false;
+				// a comment after "elem:" is not a part of the text block
+				if ($dot !== false && preg_match('/^\s*$/', $line))
+					continue;
 			}
 			list($indent, $line) = $this->normalizeTabs($line);
 			
@@ -252,6 +255,8 @@ class Tree extends Tree\Configurable
 					{
 						$comment = true;
 					}
+				if (isset($tree['tc']['lm']))
+					$comment = true;
 				
 				foreach ($adefs as $adef)
 				{
@@ -276,6 +281,13 @@ class Tree extends Tree\Configurable
 				}
 			}
 		}
+		
+		// the text block is still open if a comment is not closed until the end
+		if ($dot !== false)
+			$preparsed[] = [
+					'indent' => $dot,
+					'text' => implode($le, $dot_inner) 
+			];
 		
 		// prepare real tree
 		$tree = self::node('!root');
