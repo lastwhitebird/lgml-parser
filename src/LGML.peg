@@ -12,7 +12,7 @@ Node:		indent:Spaces 	(adef:Adef adefs:Adefs Spaces
 							|(trailingdot:/\.\s?/ trailingtext:/.* /)
 							|(trailingcomma:"," Spaces (tc:TrailingComment)?)
 							|(trailingcolon:":" Spaces 
-								(tc:TrailingComment | trailingcolontext:Literal2)? 
+								(tc:TrailingComment | (trailingcolontext:Literal2 Spaces (tc:TrailingComment)?))? 
 								(
 									(trailingsemicolon:";" (Spaces tc:TrailingComment)?)
 									|(trailingslash:"/" (Spaces tc:TrailingComment)?)
